@@ -1,0 +1,36 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[20];       // array with extra space
+    int n, pos, value;
+
+    cout << "Enter number of elements: ";
+    cin >> n;
+
+    cout << "Enter array elements:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    cout << "Enter position to insert (0 to " << n << "): ";
+    cin >> pos;
+
+    cout << "Enter value to insert: ";
+    cin >> value;
+
+    // shift elements to the right
+    for (int i = n; i > pos; i--) {
+        arr[i] = arr[i - 1];
+    }
+
+    arr[pos] = value;  // insert the element
+    n++;               // increase size
+
+    cout << "Array after insertion:\n";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
+
+    return 0;
+}
